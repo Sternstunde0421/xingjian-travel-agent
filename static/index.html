@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>行笺 · AI 旅行助手</title>
+  <link rel="icon" href="/static/mark.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/lucide.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <button id="shade" aria-label="关闭侧栏" hidden></button>
+  <aside id="side">
+    <div class="brand"><span class="logo"><i data-lucide="navigation"></i></span>行笺<span class="tagline">AI 旅行助手</span></div>
+    <button id="new" class="primary"><i data-lucide="plus"></i>新建行程</button>
+    <nav>
+      <button id="library"><i data-lucide="map"></i>我的行程</button>
+      <button id="preferences"><i data-lucide="sliders-horizontal"></i>旅行偏好</button>
+    </nav>
+    <div class="recent">最近行程</div>
+    <div id="trips"></div>
+    <div class="sidebottom">
+      <button id="settings"><i data-lucide="settings-2"></i>服务设置<span id="status"></span></button>
+    </div>
+  </aside>
+  <main>
+    <header>
+      <button id="toggle" class="icon" title="切换侧栏" aria-label="切换侧栏"><i data-lucide="panel-left"></i></button>
+      <div id="topic">旅行规划</div>
+      <button id="rename" class="icon" title="修改行程名" hidden><i data-lucide="pencil-line"></i></button>
+      <div class="spacer"></div>
+      <button id="restart" class="icon" title="在当前行程中开启新对话" hidden><i data-lucide="message-square-plus"></i></button>
+      <button id="plan"><i data-lucide="book-open"></i>行程单</button>
+    </header>
+    <div id="workspace">
+      <div id="welcome">
+        <section id="hero">
+          <div class="intro">
+            <h1>下一站，<em>去哪儿？</em></h1>
+            <p>说说你的旅行想法，一起规划专属行程。</p>
+          </div>
+          <img src="/static/lake.png" alt="手绘西湖、石桥与远山">
+        </section>
+      </div>
+      <div id="chat" hidden></div>
+      <div id="dock">
+        <div id="prefline" hidden></div>
+        <form id="composer">
+          <textarea id="prompt" rows="2" maxlength="5000" aria-label="旅行需求" placeholder="比如，周末想去杭州玩两天，预算 1500 元，喜欢茶园和小众景点…"></textarea>
+          <div class="tools">
+            <button type="button" id="web" class="chip" aria-pressed="true"><i data-lucide="globe"></i>联网搜索</button>
+            <button type="button" id="maps" class="chip" aria-pressed="true"><i data-lucide="map-pin"></i>高德地图</button>
+            <button type="button" id="mode" class="chip"><i data-lucide="book-open-text"></i><span>本地指南</span><i data-lucide="chevron-down"></i></button>
+            <div class="spacer"></div>
+            <button class="send" type="submit" aria-label="发送" title="发送"><i data-lucide="arrow-up"></i></button>
+          </div>
+        </form>
+      </div>
+      <section id="inspiration">
+        <div class="row"><h2><i data-lucide="compass"></i>旅行灵感</h2><button id="refresh"><i data-lucide="refresh-cw"></i>换一组</button></div>
+        <div id="cards"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="dialog">
+    <div class="row"><h2 id="dialogTitle"></h2><button class="icon" id="close" aria-label="关闭"><i data-lucide="x"></i></button></div>
+    <div id="panel"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
